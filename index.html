@@ -1142,4 +1142,14 @@
 })();
 </script>
 
+<style>.a11y-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<script>
+/* Accessibility: tell screen-reader users when a link opens in a new tab (UW accessible-content guidance; WCAG 3.2.5). */
+document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+  var lbl = a.getAttribute('aria-label');
+  if (/new (tab|window)/i.test(a.textContent + ' ' + (lbl || ''))) return;
+  if (lbl) { a.setAttribute('aria-label', lbl + ' (opens in a new tab)'); return; }
+  var s = document.createElement('span'); s.className = 'a11y-sr-only'; s.textContent = ' (opens in a new tab)'; a.appendChild(s);
+});
+</script>
 </body></html>
